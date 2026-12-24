@@ -46,7 +46,7 @@ section,article{background:var(--paper);border:1px solid var(--edge);border-radi
 <button class="run" onclick="copiarPrompt()">Copiar prompt</button>
 </dialog>
 <dialog id="findbox"><input id="term" aria-label="Buscar texto" placeholder="Buscar"><input id="replacement" aria-label="Texto nuevo" placeholder="Reemplazar"><button onclick="findnext()">Siguiente</button><button onclick="if(term.value)edit(src.value.replaceAll(term.value,()=>replacement.value));findbox.close()">Reemplazar todo</button><button onclick="findbox.close()">Cerrar</button></dialog><div id="report" hidden></div>
-<script src="./paisaje.js"></script><script src="./pasos.js"></script><script src="./diagramas.js"></script><script src="./studio.js"></script>
+<script src="./paisaje.js"></script><script src="./pasos.js"></script><script src="./diagramas.js?v=65b630656c"></script><script src="./studio.js"></script>
 <script>
 function procesarWeb({body,signal}){
  return new Promise((resolve,reject)=>{
