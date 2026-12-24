@@ -1,0 +1,171 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luna</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efeeea;color:#35444a;font:14px 'Segoe UI',sans-serif;--paper:#fffefa;--edge:#dcdcd6;--sky:#d8ebf5;--ink:#295873;--soft:#f6f5f1}body.dark{background:#292a29;color:#e9e6df;--paper:#353738;--edge:#535657;--sky:#425967;--ink:#c6e4f4;--soft:#3b4042}
+header,footer,.bar,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{background:var(--paper);padding:12px 2%;border-bottom:1px solid var(--edge)}header strong{font-size:23px;letter-spacing:-1px;color:var(--ink);margin-right:15px}small,footer{font-size:12px;opacity:.86}button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--edge);background:var(--paper);padding:7px 10px;border-radius:7px;max-width:100%}button,select{cursor:pointer}button:hover,button.on,.blue,tr.pick{background:var(--sky);color:var(--ink);border-color:#aecbd9}button.run{background:#386681;color:white;border-color:transparent;padding-inline:18px}button:disabled{opacity:.45;cursor:default}.space{flex:1}main{display:grid;grid-template-columns:minmax(315px,36%) minmax(0,1fr);gap:14px;margin:14px 1.4%;height:calc(100vh - 128px);min-height:610px}
+section,article{background:var(--paper);border:1px solid var(--edge);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.bar,nav{padding:10px 13px;border-bottom:1px solid var(--edge)}nav{gap:3px}nav button{border:0;font-size:13px;font-weight:600;padding:8px}section .bar button{font-size:12px}.editor{display:grid;grid-template-columns:45px 1fr;min-height:190px;flex:1;position:relative}.editor textarea,.editor pre,#lines,#grammar,code,.console{font:15px/24px Consolas,monospace;tab-size:4}.editor textarea,.editor pre{position:absolute;left:45px;top:0;right:0;bottom:0;margin:0;padding:14px;white-space:pre;overflow:auto;border:0;resize:none;border-radius:0;width:calc(100% - 45px);height:100%}.editor textarea{color:transparent;background:transparent;caret-color:var(--ink);outline:none}.editor pre{pointer-events:none;overflow:hidden}#lines{background:var(--soft);padding:14px 9px;text-align:right;overflow:hidden;white-space:pre;color:#879197;position:absolute;inset:0 auto 0 0;width:45px}.kw{color:#397499;font-weight:bold}.str{color:#778348}.num{color:#a36143}.dark .kw{color:#accde1}.dark .num,.dark .str{color:#dbbb92}.bad{background:#efc8ba;color:#683c2d}.console{white-space:pre-wrap;padding:12px 16px;height:120px;overflow:auto;resize:vertical;margin:0;background:var(--soft)}#panel{overflow:auto;flex:1;position:relative}table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font:13px Consolas,monospace;white-space:pre}th,td{padding:9px 13px;border-bottom:1px solid var(--edge)}th{position:sticky;top:0;background:var(--soft);font:600 12px 'Segoe UI';z-index:1}tr:hover{background:var(--soft);cursor:pointer}#help{padding:14px 18px;background:var(--soft);line-height:1.55}#detail{max-height:88px;overflow:auto;overflow-wrap:anywhere;font-size:13px;padding:10px 15px;border-top:1px solid var(--edge)}#grammar{width:100%;height:100%;resize:none;padding:16px}#search{width:130px}#input{width:100%;resize:vertical;font-size:13px}#controls:empty{display:none}#controls input{width:72px}#controls input[type=range]{width:105px}svg text{font:13px Consolas;cursor:pointer}svg g:hover rect{fill:#b7d9ea}footer{padding:7px 2%}dialog{background:var(--paper);color:inherit;border:1px solid var(--edge);border-radius:12px}#view{font-weight:600;color:var(--ink)}@media(max-width:950px){main{display:flex;flex-direction:column;height:auto}section,article{height:680px}}@media print{header,footer,nav,button,.bar,.editor,main{display:none}#report{display:block!important}th{position:static}td{white-space:pre-wrap;overflow-wrap:anywhere}table{table-layout:fixed;font-size:9px}}
+</style>
+<link rel="stylesheet" href="./studio.css">
+<body class="welcome">
+<aside>
+<div class="brand">
+<button class="word" onclick="home()" aria-label="Luna · Inicio"><svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" fill="#345875"/><path d="M23 6A14 14 0 1 0 34 23A12 12 0 0 1 23 6" fill="#d5ecf7"/><path d="M27 7L28 12L33 13L28 14L27 19L26 14L21 13L26 12Z" fill="white"/></svg><span>Luna</span></button>
+<button aria-label="Alternar barra lateral" title="Alternar barra lateral" data-icon="menu" onclick="toggleSidebar()"></button></div>
+<div class="navigation"><button id="start" onclick="home()" data-icon="home" title="Inicio">Inicio</button>
+<button onclick="workspace();src.focus()" data-icon="code" title="Editor">Editor</button>
+<div class="caption">Compilación</div><nav id="tabs" aria-label="Fases del compilador"></nav><button id="abrirPrompt" title="Prompt" aria-label="Prompt" data-icon="file" onclick="verPrompt()">Prompt</button></div>
+<div class="scenery"><canvas id="mini" width="440" height="368"></canvas></div>
+<label id="theme" data-icon="moon" title="Tema de Luna"><span>Tema</span><select id="temaLuna" aria-label="Tema de Luna"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
+</aside>
+<header><button data-icon="menu" class="mobileMenu" onclick="toggleSidebar()" aria-label="Menú"></button><strong id="heading">Inicio</strong><span class="space"></span>
+<select id="language" aria-label="Lenguaje"><option>Python</option><option>C</option></select>
+<select id="examples" aria-label="Ejemplo"></select>
+<button data-icon="plus" onclick="blank()">Nuevo</button><button data-icon="open" onclick="file.click()">Abrir</button><input hidden type="file" id="file" aria-label="Abrir fuente"><button data-icon="save" onclick="save(filename.textContent,src.value)">Guardar</button>
+</header>
+<div id="landing">
+<div class="hero">
+<canvas id="landscape" aria-hidden="true"></canvas>
+<div class="copy"><h1>Luna</h1>
+
+<button class="run" onclick="workspace();src.focus()">Abrir editor <span data-icon="arrow"></span></button></div>
+</div>
+<div class="catalog"><h2>Explora los ejemplos</h2><span id="sampleLang"></span></div><div id="cards"></div>
+</div>
+<div class="tools"><b data-icon="code">Editor</b><span class="space"></span><select id="mode" aria-label="Método LR"><option>SLR</option><option>LR0</option><option>LR1</option><option>LALR</option></select><label><input type="checkbox" id="opt" checked> Optimizar</label><button class="blue" data-icon="layers" onclick="go('build')">Compilar</button><button class="run" data-icon="play" onclick="go('run')">Ejecutar</button></div>
+<main><section><div class="bar"><b data-icon="file" id="fileTitle"><span id="filename">programa.py</span></b><span class="space"></span><button data-icon="search" onclick="findbox.showModal()">Buscar</button><button data-icon="clear" onclick="edit('')">Limpiar</button></div>
+<div class="editor"><div id="lines"></div><pre id="color"></pre><textarea id="src" wrap="off" spellcheck="false" aria-label="Código fuente"></textarea></div>
+<div class="bar"><small id="pos"></small><span class="space"></span><small>Ctrl + Enter para ejecutar</small></div>
+<div class="bar"><textarea rows="1" id="input" aria-label="Datos de entrada" placeholder="Entrada · un valor por línea"></textarea></div>
+<div class="bar"><b data-icon="term">Consola</b><span class="space"></span><small id="status">Listo</small></div><pre aria-live="polite" class="console" id="output"></pre></section>
+<div id="divider" title="Arrastra para ajustar · Doble clic para restaurar" role="separator" aria-label="Ancho del editor" aria-orientation="vertical" tabindex="0"></div><article><button id="expand" aria-label="Ampliar panel" title="Ampliar panel" onclick="expandPanel()" data-icon="expand"></button><details open><summary id="phaseTitle">Análisis léxico</summary><div id="help"></div></details><div class="bar"><select id="view" aria-label="Vista"></select><input id="search" aria-label="Filtrar filas" placeholder="Filtrar filas"><span class="space"></span><button id="back" title="Fase anterior">‹</button><button id="forward" title="Fase siguiente">Fase ›</button><select id="exports" aria-label="Formato de exportación"><option value="">Exportar…</option><option>CSV</option><option>Excel</option><option>JSON</option><option>Texto</option><option>Objeto .lvm</option><option>SVG</option><option>PNG</option><option>Imprimir / PDF</option></select></div><div class="bar" id="controls"></div><div id="panel"></div><div id="detail">Selecciona una fila para ver el detalle.</div></article></main>
+<footer><b>Luna VM</b> · Rust · Local <span class="space"></span><label>Límite VM <input id="limit" type="number" min="1" max="50000" value="5000" style="width:85px"></label><button onclick="obj.click()">Cargar .lvm</button><input id="obj" aria-label="Abrir objeto" type="file" hidden><button onclick="cancel()">Cancelar</button></footer>
+<dialog id="promptLuna" aria-labelledby="tituloPrompt">
+<h2 id="tituloPrompt">Prompt</h2>
+<p id="textoPrompt" tabindex="0">Desarrolla un compilador visual y didáctico en Rust para RustRover, compatible con Python y C, con análisis léxico, sintáctico LR, semántico, código intermedio, optimización, código objeto y máquina virtual. Incluye autómatas, árboles interactivos, tablas y ejecución paso a paso. Implementa algoritmos reales, sin simulaciones ni base de datos. Crea una aplicación de escritorio para Windows con interfaz moderna en español, paleta de celestes y grises cálidos, temas claro, oscuro y automático, y funcionamiento sin internet.</p>
+<small id="estadoPrompt" role="status"></small>
+<button onclick="document.getElementById('promptLuna').close()">Cerrar</button>
+<button class="run" onclick="copiarPrompt()">Copiar prompt</button>
+</dialog>
+<dialog id="findbox"><input id="term" aria-label="Buscar texto" placeholder="Buscar"><input id="replacement" aria-label="Texto nuevo" placeholder="Reemplazar"><button onclick="findnext()">Siguiente</button><button onclick="if(term.value)edit(src.value.replaceAll(term.value,()=>replacement.value));findbox.close()">Reemplazar todo</button><button onclick="findbox.close()">Cerrar</button></dialog><div id="report" hidden></div>
+<script src="./paisaje.js"></script><script src="./pasos.js"></script><script src="./diagramas.js"></script><script src="./studio.js"></script>
+<script>
+function procesarWeb({body,signal}){
+ return new Promise((resolve,reject)=>{
+  const worker=new Worker('./motor.js')
+  signal.onabort=()=>{worker.terminate();reject(signal.reason)}
+  worker.onmessage=e=>{worker.terminate();resolve(new Response(e.data))}
+  worker.onerror=()=>{worker.terminate();reject(Error('No se pudo cargar el compilador'))}
+  worker.postMessage(body)
+ })
+}
+
+
+const language=document.getElementById('language')
+const examples=document.getElementById('examples')
+const file=document.getElementById('file')
+const mode=document.getElementById('mode')
+const opt=document.getElementById('opt')
+const filename=document.getElementById('filename')
+const lines=document.getElementById('lines')
+const color=document.getElementById('color')
+const src=document.getElementById('src')
+const pos=document.getElementById('pos')
+const input=document.getElementById('input')
+const output=document.getElementById('output')
+const tabs=document.getElementById('tabs')
+const help=document.getElementById('help')
+const view=document.getElementById('view')
+const search=document.getElementById('search')
+const back=document.getElementById('back')
+const forward=document.getElementById('forward')
+const controls=document.getElementById('controls')
+const panel=document.getElementById('panel')
+const detail=document.getElementById('detail')
+const limit=document.getElementById('limit')
+const obj=document.getElementById('obj')
+const findbox=document.getElementById('findbox')
+const term=document.getElementById('term')
+const replacement=document.getElementById('replacement')
+const report=document.getElementById('report')
+
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),btn=(s,fn)=>{let b=document.createElement('button');b.textContent=s;b.onclick=fn;return b}
+let pythonSamples={"Ejemplo · Resultado":"a = 10\nb = 5\nresultado = a + b * 2\n\nif resultado > 15:\n    print(resultado)\nelse:\n    print(0)\n","Listas y ciclos":"datos = [3, 5, 8, 13]\nsuma = 0\nfor i in range(len(datos)):\n    suma += datos[i]\nprint('Suma:', suma)","Recursión":"def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))","Entrada":"nombre = input()\nprint('Hola,', nombre)","Sangría incorrecta":"if True:\n    x = 10\n  print(x)","Variable desconocida":"print(resultado)","Expresiones":"x = 3 ** 2 + 4 ** 2\nprint(x, x / 2, x // 2)"},samples=pythonSamples,classic={'Ejemplo · Resultado':"int a = 10;\nint b = 5;\nint resultado;\n\nresultado = a + b * 2;\n\nif (resultado > 15) {\n    print(resultado);\n} else {\n    print(0);\n}",'Arreglos y ciclos':"int datos[5];\nint suma = 0;\nfor (int i=0; i<5; i++) {\n    datos[i] = i * i;\n    suma += datos[i];\n}\nprint(suma);",'Recursión':"int factorial(int n) {\n    if (n <= 1) { return 1; }\n    return n * factorial(n-1);\n}\nprint(factorial(5));",'Entrada':"string nombre;\nread(nombre);\nprint(\"Hola, \" + nombre);",'Tipos incompatibles':'int x = "hola";','Error de sintaxis':'int x = 5\nprint(x);','Error léxico':'int x = @;'}
+const groups=[
+['Léxico','Tokens|Patrones|Recorrido|AFN|AFD|Mínimo|Subconjuntos','El escáner elige el prefijo aceptado más largo. Thompson conecta los patrones con ε. Cada estado del AFD reúne estados del AFN. D = dígito, L = letra o _, W = L o D, Q y K excluyen la comilla correspondiente y el salto de línea, B = espacio.'],
+['Sintaxis','Traza|Gramática|Producciones|FIRST y FOLLOW|Colección|ACTION|GOTO|Autómata LR|Conflictos','FIRST indica cómo puede empezar una derivación y FOLLOW qué puede seguirla. SHIFT consume un token. REDUCE sustituye el lado derecho por su no terminal y consulta GOTO. El punto marca el avance de cada producción.'],
+['Árboles','AST|Anotado|CST|Recorridos','El CST conserva las reducciones. El AST quita puntuación y niveles de precedencia. Pulsa un nodo para contraer o expandir su rama.'],
+['Semántica','Símbolos|Semántica|Funciones|Avisos','Se busca desde el ámbito más cercano. Cada expresión sintetiza un tipo y un valor o registro. Se permite promover int a float. Las ramas deben garantizar la inicialización.'],
+['Intermedio','TAC|Cuádruplos|Triplos|Indirectos|CFG','Cada operación produce como máximo un resultado. t1, t2, … identifican temporales, @ globales y % locales. Los triplos enlazan resultados por índice. El CFG conecta instrucciones por saltos y continuidad.'],
+['Optimización','Comparar|Cambios|Optimizado|DAG|Resumen','Dentro de cada bloque se sustituyen valores conocidos y se pliegan operaciones constantes. El DAG muestra dependencias de datos. Los saltos y llamadas limitan la propagación.'],
+['Objeto','Objeto|Ensamblador','Cada instrucción lleva un opcode de un byte y tres operandos UTF-8 con longitud de 32 bits little endian. La VM decodifica estos mismos bytes.'],
+['VM','Ejecución|Salida','La traza muestra el estado después de cada instrucción. PC identifica la instrucción ejecutada. CALL guarda el marco local y RET lo restaura. El reproductor permite inspeccionar la ejecución registrada.'],
+['Registro','Errores|Avisos|Historial','El historial se conserva solo en esta pestaña. Selecciona una compilación para recuperar el código o un error para ir a su línea.']]
+const heads={'Movimientos':'Inicio|Posición|Carácter|Desde|Hasta|Desde mín.|Hasta mín.|Clase|Acepta','Movimientos LR':'Paso|Cima|Origen|Símbolo|Destino|Acción|Lexema|Línea','Tokens':'Nº|Lexema|Token|Línea|Col.|Inicio|Fin excl.','Patrones':'Token|Patrón','Recorrido':'Posición|Desde|Carácter|Hasta|Acepta','Subconjuntos':'Estado|Cerradura ε|Acepta','Traza':'Paso|Estados|Símbolos|Entrada restante|Acción|Producción','Producciones':'Nº|Izquierda|Derecha','FIRST y FOLLOW':'Símbolo|Anulable|FIRST|FOLLOW','Colección':'Estado|Regla|Elemento|Anticipación','ACTION':'Estado|Terminal|Acción','GOTO':'Estado|No terminal|Destino','Conflictos':'Estado|Símbolo|Acción A|Acción B','Símbolos':'Dirección|Nombre|Tipo|Nivel|Constante|Dimensión|Inicializada|Línea|Lecturas','Semántica':'Línea|Expresión|Valor|Tipo|Inicio TAC|Fin excl.','Funciones':'Nombre|Parámetros|Retorno','Avisos':'Línea|Aviso','TAC':'Nº|Bloque|Instrucción','Cuádruplos':'Nº|Operador|Arg. 1|Arg. 2|Resultado','Indirectos':'Orden|Referencia','Anotado':'Nivel|Nodo y tipo|Línea','AST':'Nivel|Nodo|Línea','CST':'Nivel|Símbolo|Lexema|Línea','Tipos':'Nodo|Tipo','Ensamblador':'PC|Código','Triplos':'Nº|Operador|Arg. 1|Arg. 2|Destino','Cambios':'Nº|Antes|Después|Regla','Optimizado':'Nº|Instrucción','Resumen':'Original|Final|Eliminadas|Bytes','Objeto':'PC|Byte|Instrucción|A|B|Destino|Hex|Binario','Ejecución':'Paso|PC|Instrucción|Bandera|Memoria y registros|Pila|Retornos|Salida','Historial':'Hora|Método|Estado','Comparar':'Original|Optimizado','Recorridos':'Orden|Secuencia','Errores':'Diagnóstico','Salida':'Resultado'}
+let phase=0,data={},hist=[],grammar='',original='',timer,request,zoom=1,fold=new Set(),graphMode=true,idx=0,point='',speed=450,errline=0
+function paint(){let code=src.value;lines.textContent=code.split('\n').map((_,i)=>i+1).join('\n');color.innerHTML=esc(code).replace(/#[^\n]*|\/\*[\s\S]*?\*\/|"[^"\n]*"|'[^'\n]*'|\b(?:def|range|elif|in|and|or|not|len|input|str|True|False|int|float|char|bool|string|if|else|for|while|do|break|continue|print|read|return|const|true|false)\b|\b\d+(\.\d+)?\b/g,x=>'<span class="'+(/^\d/.test(x)?'num':/^[a-z]/.test(x)?'kw':'str')+'">'+x+'</span>').split('\n').map((s,i)=>i+1==errline?'<mark class="bad">'+s+'</mark>':s).join('\n')+'\n ';src.onscroll();position()}
+function position(){let s=src.value.slice(0,src.selectionStart).split('\n');pos.textContent='Línea '+s.length+'   ·   Columna '+(s.at(-1).length+1)}
+src.onscroll=()=>{lines.scrollTop=color.scrollTop=src.scrollTop;color.scrollLeft=src.scrollLeft}
+document.onselectionchange=position
+function cancel(){pausarGuia();request?.abort();clearInterval(timer);$('status').textContent='En pausa'}
+function dirty(){reiniciarGuia();cancel();output.dataset.state=$('status').dataset.state='';$('status').textContent='Sin compilar';data={};errline=0;output.textContent='Compila para actualizar las fases.';paint();if(view.value!='Gramática')render()}
+function edit(s){src.value=s;src.scrollTop=0;dirty()}
+src.oninput=dirty;mode.onchange=opt.onchange=input.oninput=dirty
+src.onkeydown=e=>{if(e.ctrlKey&&e.key=='Enter')go('run');if(e.key=='Tab'){e.preventDefault();src.setRangeText('    ',src.selectionStart,src.selectionEnd,'end');dirty()}}
+function findnext(){let i=src.value.indexOf(term.value,src.selectionEnd);if(i<0)i=src.value.indexOf(term.value);if(i>=0){findbox.close();src.focus();src.setSelectionRange(i,i+term.value.length)}}
+for(let k in samples)examples.add(new Option(k,k))
+examples.onchange=()=>{edit(samples[examples.value]);if(examples.value=='Entrada')input.value='Ana';go('build')}
+file.onchange=async()=>{if(!file.files.length)return;workspace(0);language.value=file.files[0].name.endsWith('.py')?'Python':'C';switchLang(false);edit(await file.files[0].text());file.value=''}
+obj.onchange=async()=>{let v=new Uint8Array(await obj.files[0].arrayBuffer());obj.value='';go('obj',Array.from(v,x=>x.toString(16).padStart(2,'0')).join(''))}
+async function go(action,code=src.value){cancel();request=new AbortController();$('status').textContent='Procesando…';try{
+let response=await procesarWeb({method:'POST',headers:{'X-Luna':'1'},body:[action,(language.value=="Python"?"py:":"")+mode.value,opt.checked,limit.value,input.value,grammar,code].join('\0'),signal:request.signal});let parts=(await response.text()).split('\0');data={};for(let i=0;i+1<parts.length;i+=2)data[parts[i]]=parts[i+1].replace(/\n$/,'').split('\n').map(x=>x.split('\t'))
+if(data.AST){let types=Object.fromEntries(data.Tipos||[]);data.Anotado=data.AST.map(([d,s,l],i)=>[d,s+(types[i]?' · '+types[i]:''),l])}if(data.Objeto)data.Ensamblador=data.Objeto.map(x=>[x[0],x.slice(2,6).join(' ')])
+if(data.TAC)data.Comparar=data.TAC.map((x,i)=>[x[2],data.Optimizado[i]?.[1]||''])
+let error=data.Errores?.flat().join('\n');errline=Number(error?.match(/L(?:ínea )?(\d+)/)?.[1]||0);paint()
+output.dataset.state=$('status').dataset.state=error?'error':'ok';$('status').textContent=error?'Con errores':action=='build'?'Compilado':'Finalizado'
+output.textContent=[data.Salida?.flat().join('\n'),error].filter(Boolean).join('\n')||(action=='build'?'Compilación correcta. Pulsa Ejecutar.':'Sin salida')
+if(action!='obj')hist.unshift([new Date().toLocaleTimeString(),mode.value,$('status').textContent,code,grammar,language.value])
+select(error?8:action!='build'?7:phase,action=='build'&&!error&&view.value!='Gramática'?view.value:null)
+}catch(e){if(e.name!='AbortError')output.textContent='No se pudo procesar. '+e}}
+function select(i,w){phase=i;tabs.replaceChildren(...groups.map(([name],j)=>{let b=btn(name,()=>{workspace(j);if(innerWidth<=900)document.body.classList.remove('compact');if(innerWidth<=740)document.querySelector('article').scrollIntoView()});b.title=phaseTitles[j];b.setAttribute('aria-label',phaseTitles[j]);b.insertAdjacentHTML('afterbegin',glyph(phaseSymbols[j]));if(j==i)b.className='on';return b}));$('phaseTitle').textContent=phaseTitles[i];help.textContent=groups[i][2];view.replaceChildren(...groups[i][1].split('|').map(x=>new Option(x,x)));if(w)view.value=w;back.disabled=i===0;forward.disabled=i==8;reset()}
+back.onclick=()=>select(phase-1);forward.onclick=()=>select(phase+1)
+function reset(){reiniciarGuia();iniciarDiagrama();idx=0;search.value='';zoom=1;fold.clear();graphMode=true;render()}
+view.onchange=reset;search.oninput=()=>{reiniciarGuia();iniciarDiagrama();render()}
+function rows(k){return k=='Historial'?hist.map(x=>x.slice(0,3)):data[k]||[]}
+function table(k,v){let h=(heads[k]||'Origen|Arco|Destino|Final').split('|');return '<table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+v.map(x=>'<tr>'+x.map(y=>'<td>'+esc(y)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function jump(l){let a=src.value.split('\n'),i=a.slice(0,l-1).join('\n').length+(l>1?1:0);src.focus();src.setSelectionRange(i,i+(a[l-1]||'').length);src.scrollTop=Math.max(0,(l-3)*24)}
+function render(){pausarGuia();panel.classList.remove('pasosActivos');clearInterval(timer);panel.scrollTop=panel.scrollLeft=0;controls.replaceChildren();panel.replaceChildren();detail.textContent='Selecciona una fila para inspeccionarla.';let k=view.value
+if(k=='Gramática'){panel.innerHTML='<textarea id="grammar" aria-label="Gramática" spellcheck="false"></textarea>';$('grammar').value=grammar;$('grammar').oninput=e=>{grammar=e.target.value;dirty()};controls.append(btn('Restaurar',()=>{grammar=original;dirty();render()}),' Edición para laboratorio LR. Una regla por línea.');return}
+if(k=='Recorridos'&&data.AST){let pre=[],post=[],mid=[];function walk(n){pre.push(n.label);n.kids.forEach((c,i)=>{walk(c);if(!i)mid.push(n.label)});if(!n.kids.length)mid.push(n.label);post.push(n.label)}walk(tree(data.AST,'AST'));data[k]=[['Preorden',pre.join(' ')],['Inorden',mid.join(' ')],['Postorden',post.join(' ')]]}
+let all=rows(k),v=all.filter(x=>x.join(' ').toLowerCase().includes(search.value.toLowerCase()))
+if(!v.length){panel.innerHTML='<p style="padding:18px">Sin datos para esta vista.</p>';return}
+let isTree=['AST','Anotado','CST'].includes(k)
+if(isTree||['AFN','AFD','Mínimo','Autómata LR','DAG','CFG'].includes(k)){controls.append(btn(graphMode?'Tabla':'Grafo',()=>{reiniciarGuia();graphMode=!graphMode;render()}));if(graphMode){
+ const admite=isTree||['AFN','AFD','Mínimo','Autómata LR'].includes(k)
+ if(admite){
+  const paso=btn(guia.activa?'Vista completa':'Paso a paso',()=>{guia.activa=!guia.activa;zoom=1;render()})
+  paso.className='guiaBoton';controls.append(paso)
+  if(guia.activa){panel.classList.add('pasosActivos');mostrarGuia(k,all,isTree);return}
+ }
+ graph(k,isTree?all:v,isTree);return
+}}
+panel.innerHTML=table(k,v.slice(0,2000));let trs=panel.querySelectorAll('tbody tr')
+function show(i){trs[idx]?.classList.remove('pick');idx=i;trs[i]?.classList.add('pick');detail.textContent=v[i].join('  ·  ');if(trs[i])panel.scrollTop=trs[i].offsetTop-36;else panel.querySelector('tbody').innerHTML=table(k,[v[i]]).split('<tbody>')[1].split('</tbody>')[0]}
+trs.forEach((tr,j)=>tr.onclick=()=>{let x=v[j];if(k=='Historial'){let h=hist[all.indexOf(x)];language.value=h[5];switchLang(false);grammar=h[4];mode.value=h[1];edit(h[3]);select(0);return}if(k=='Errores'&&errline)jump(errline);if(k=='Tokens')jump(+x[3]);if(k=='Avisos')jump(+x[0]);show(j)})
+if(['Traza','Ejecución','Recorrido','TAC','Objeto'].includes(k)){idx=Math.min(idx,v.length-1);let move=d=>{let j=idx+d;if(!v[j])return clearInterval(timer);show(j);if(point!==''&&v[j][1]==point)clearInterval(timer)}
+controls.append(btn('↺',()=>{clearInterval(timer);show(0)}),btn('−1',()=>move(-1)),btn('+1',()=>move(1)),btn('▷',()=>{clearInterval(timer);timer=setInterval(()=>move(1),speed)}),btn('Pausa',()=>clearInterval(timer)),btn('Fin',()=>{clearInterval(timer);show(v.length-1)}));let range=document.createElement('input');range.type='range';range.min="50";range.max="1500";range.value=String(speed);range.onchange=()=>{speed=Number(range.value);clearInterval(timer)};controls.append('ms',range);if(k=='Ejecución'){let bp=document.createElement('input');bp.placeholder='PC';bp.value=point;bp.oninput=()=>point=bp.value;controls.append('Parar en',bp)}show(idx)}
+if(v.length>2000)controls.append('Vista parcial · exportación completa')}
+
+function tree(v,k){let stack=[];v.forEach((x,i)=>{let d=Number(x[0]),n={id:i,label:k=='CST'?x[2]||x[1]:x[1],kids:[]};if(d)stack[d-1].kids.push(n);stack[d]=n});return stack[0]}
+function save(name,s,type='text/plain'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('exports').onchange=e=>{let f=e.target.value,k=view.value,v=rows(k);e.target.value=''
+if(f=='JSON')return save('luna.json',JSON.stringify({fuente:src.value,grammar,data},null,2))
+if(f=='Objeto .lvm'&&data.Objeto)return save('luna.lvm',Uint8Array.from(data.Objeto.map(x=>x[6]).join('').match(/../g),x=>parseInt(x,16)),'application/octet-stream')
+if(f=='Imprimir / PDF'){report.innerHTML='<h1>Luna</h1><pre>'+esc(src.value)+'</pre>'+Object.keys(data).map(s=>'<h2>'+s+'</h2>'+table(s,data[s])).join('');window.print();report.innerHTML='';return}
+if(f=='Texto')return save(k+'.txt',k=='Gramática'?grammar:v.map(x=>x.join('\t')).join('\n'))
+if(f=='CSV'||f=='Excel'){let t=[(heads[k]||'Origen|Arco|Destino|Final').split('|'),...v];return save(k+(f=='CSV'?'.csv':'.tsv'),'\ufeff'+t.map(x=>x.map(y=>'"'+String(y).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(f=='CSV'?',':'\t')).join('\r\n'))}
+let svg=panel.querySelector('svg');if(svg&&['SVG','PNG'].includes(f)){let copia=svg.cloneNode(true);const {width,height}=svg.viewBox.baseVal;const factor=f==='PNG'?Math.min(2,8000/width,8000/height):1;copia.setAttribute('width',Math.ceil(width*factor));copia.setAttribute('height',Math.ceil(height*factor));copia.style.background=getComputedStyle(panel).backgroundColor==='rgba(0, 0, 0, 0)'?getComputedStyle(panel.closest('article')).backgroundColor:getComputedStyle(panel).backgroundColor;let s=copia.outerHTML;if(f=='SVG')return save(k+'.svg',s,'image/svg+xml');let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),ratio=Math.min(1,8000/im.width,8000/im.height);c.width=im.width*ratio;c.height=im.height*ratio;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>save(k+'.png',b,'image/png'))};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);return}
+detail.textContent='Abre un grafo para imágenes o compila para guardar el objeto.'}
+let grammars={}
+function switchLang(load=true){let py=language.value=='Python';samples=py?pythonSamples:classic;grammar=original=grammars[language.value];filename.textContent=py?'programa.py':'programa.c';examples.replaceChildren();for(let k in samples)examples.add(new Option(k,k));showExamples();if(load){select(0);examples.onchange()}}
+iniciarTema();decorate();bindDivider();Promise.all(['./python.txt','./gramatica.txt'].map(u=>fetch(u).then(x=>x.text()))).then(([p,c])=>{grammars={'Python':p,'C':c};language.onchange=()=>switchLang();switchLang()})
+</script></html>
+

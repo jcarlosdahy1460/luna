@@ -1,0 +1,72 @@
+Inicio -> Lista
+Lista -> Lista S
+Lista ->
+S -> A NL
+S -> print ( L ) NL
+S -> return E NL
+S -> break NL
+S -> continue NL
+S -> if E Bloque Otro
+Otro -> elif E Bloque Otro
+Otro -> else Bloque
+Otro ->
+S -> while E Bloque
+S -> for id in range ( L ) Bloque
+S -> def id ( Params ) Ret Bloque
+Ret -> -> type
+Ret ->
+Params -> P
+Params ->
+P -> Param
+P -> P , Param
+Param -> id
+Param -> id : type
+Bloque -> : NL INDENT Lista DEDENT
+A -> id = E
+A -> id : type = E
+A -> id = [ L ]
+A -> id [ E ] = E
+A -> id += E
+A -> id -= E
+A -> id *= E
+A -> id /= E
+E -> E or Y
+E -> Y
+Y -> Y and N
+Y -> N
+N -> not N
+N -> C
+C -> T == T
+C -> T != T
+C -> T < T
+C -> T > T
+C -> T <= T
+C -> T >= T
+C -> T
+T -> T + M
+T -> T - M
+T -> M
+M -> M * U
+M -> M / U
+M -> M // U
+M -> M % U
+M -> U
+U -> - U
+U -> Pow
+Pow -> Atom ** U
+Pow -> Atom
+Atom -> ( E )
+Atom -> id
+Atom -> int
+Atom -> float
+Atom -> string
+Atom -> bool
+Atom -> id [ E ]
+Atom -> id ( Args )
+Atom -> input ( )
+Atom -> type ( input ( ) )
+Atom -> len ( id )
+Args -> L
+Args ->
+L -> E
+L -> L , E

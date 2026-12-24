@@ -1,0 +1,72 @@
+Inicio -> Lista
+Lista -> Lista S
+Lista ->
+S -> Bloque
+Bloque -> { Lista }
+S -> D ;
+S -> A ;
+S -> print ( E ) ;
+S -> read ( id ) ;
+S -> return E ;
+S -> break ;
+S -> continue ;
+S -> if ( E ) Bloque Otro
+Otro -> else Bloque
+Otro -> else if ( E ) Bloque Otro
+Otro ->
+S -> while ( E ) Bloque
+S -> do Bloque while ( E ) ;
+S -> for ( Init ; E ; A ) Bloque
+Init -> D
+Init -> A
+S -> type id ( Params ) Bloque
+Params -> P
+Params ->
+P -> type id
+P -> P , type id
+D -> type id
+D -> type id = E
+D -> const type id = E
+D -> type id [ int ]
+A -> id = E
+A -> id [ E ] = E
+A -> id ++
+A -> id --
+A -> id += E
+A -> id -= E
+A -> id *= E
+A -> id /= E
+E -> E || Y
+E -> Y
+Y -> Y && C
+Y -> C
+C -> C == R
+C -> C != R
+C -> R
+R -> R < T
+R -> R > T
+R -> R <= T
+R -> R >= T
+R -> T
+T -> T + M
+T -> T - M
+T -> M
+M -> M * U
+M -> M / U
+M -> M % U
+M -> U
+U -> - U
+U -> ! U
+U -> ( E )
+U -> id
+U -> int
+U -> float
+U -> string
+U -> char
+U -> bool
+U -> id [ E ]
+U -> id ( Args )
+Args -> L
+Args ->
+L -> E
+L -> L , E
