@@ -1,4 +1,4 @@
-  x// La geometría se calcula en coordenadas SVG, independiente del zoom y del tema.
+// La geometría se calcula en coordenadas SVG, independiente del zoom y del tema.
 const diagrama = {estado:null, mapa:false, pagina:0, ajustar:false, seleccionado:null}
 function iniciarDiagrama(){
  Object.assign(diagrama,{estado:null,mapa:false,pagina:0,ajustar:false,seleccionado:null})
